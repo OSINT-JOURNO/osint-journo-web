@@ -90,7 +90,7 @@ const INVESTIGATIONS: { title: string; where: string; tags: string[]; href: stri
 export default async function Home() {
   const posts = await getPosts();
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#060a08] font-sans text-zinc-300 antialiased selection-lime">
+    <div className="relative min-h-screen overflow-x-clip bg-[#060a08] font-sans text-zinc-300 antialiased selection-lime">
       <div aria-hidden="true" className="oj-bg pointer-events-none fixed inset-0 z-0" />
       <SiteHeader />
 

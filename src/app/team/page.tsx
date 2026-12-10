@@ -40,7 +40,7 @@ const TEAM = [
 
 export default function TeamPage() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#060a08] font-sans text-zinc-300 antialiased selection-lime">
+    <div className="relative min-h-screen overflow-x-clip bg-[#060a08] font-sans text-zinc-300 antialiased selection-lime">
       <div aria-hidden="true" className="oj-bg pointer-events-none fixed inset-0 z-0" />
       <SiteHeader />
       <main className="relative z-10 mx-auto max-w-7xl px-5 pb-24 pt-16 sm:px-8">
