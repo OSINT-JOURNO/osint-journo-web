@@ -5,6 +5,9 @@ import SiteFooter from "@/components/SiteFooter";
 import PitchForm from "@/components/PitchForm";
 import Icon from "@/components/Icon";
 import { LINKS } from "@/lib/site";
+import HeroScene from "@/components/HeroScene";
+import TreeOfLinks from "@/components/TreeOfLinks";
+import BeforeAfter from "@/components/BeforeAfter";
 
 export const revalidate = 3600; // the Substack list is fetched again at most once an hour
 
@@ -53,12 +56,21 @@ const TOOLS = [
   { name: "osint-visuals", icon: "map", text: "Agent skills that turn evidence into graphics: ship and flight tracks that flag signal gaps, shadow diagrams, 3D scenes, source-linked networks.", tag: "Graphics", links: [["Gallery and code", "https://github.com/Ghongha007/osint-visuals"]] },
 ];
 
+const VISUALS = [
+  { title: "Track maps", text: "Ship and flight tracks that flag signal gaps, impossible jumps and vessels meeting at sea.", src: "/visuals/track-map.jpg", alt: "An animated track map flagging a 31-hour signal gap and two tankers side by side", href: "https://github.com/Ghongha007/osint-visuals", demo: true, wide: true },
+  { title: "3D scene dioramas", text: "Where a video was filmed from, with the camera's view over real buildings.", src: "/visuals/scene-diorama.jpg", alt: "A 3D diorama of a town square showing a camera position and its view", href: "https://github.com/Ghongha007/osint-visuals", demo: true, wide: false },
+  { title: "Shadow diagrams", text: "Does a claimed time fit the shadows? The sun's path, drawn to scale.", src: "/visuals/shadow-diagram.jpg", alt: "A shadow diagram comparing a measured shadow with the sun's path", href: "https://github.com/Ghongha007/osint-visuals", demo: true, wide: false },
+  { title: "Locator maps", text: "Where it happened, at a glance: the place, its region and the scale, with every boundary sourced.", src: "/visuals/locator-map.jpg", alt: "A locator map marking Beira on the coast of Mozambique", href: "https://github.com/Ghongha007/osint-visuals", demo: true, wide: true },
+];
+
 const SERVICES = [
   { icon: "layout-dashboard", title: "Custom dashboards", text: "A workbench built around your desk's beat: the checks you run most, your data, your case log. Like Gelert, made for you." },
   { icon: "graduation-cap", title: "Guides and courses", text: "Field guides and courses written for your team, from first steps to satellite imagery, ship tracking and AI verification." },
   { icon: "users", title: "Newsroom training", text: "Workshops for journalists and researchers, online or in person, built on real cases and the tools you'll keep using." },
   { icon: "clapperboard", title: "Graphics and animations", text: "Evidence graphics and explainer animations: track maps, shadow diagrams, 3D scenes, before-and-after imagery, every one sourced." },
   { icon: "terminal", title: "Command-line tools", text: "Small, reliable tools and automations for the work you repeat: scraping public records, turning exports into networks, batch checks." },
+  { icon: "bot", title: "AI skills and agents", text: "Skills and tools that teach your AI agents your desk's checks and rules, so they look things up instead of guessing, and log every step." },
+  { icon: "scroll-text", title: "Interactive story pages", text: "Scroll stories, explorable maps and before-and-after sliders that carry their sources, ready to embed beside your reporting." },
   { icon: "search", title: "Commissioned investigations", text: "An open-source investigation or story for your outlet, reported from public data, with a method you can publish beside it." },
 ];
 
@@ -115,32 +127,27 @@ export default async function Home() {
             </dl>
           </div>
 
-          {/* a browser window with Gelert in it, and the Expo floating beside */}
+          {/* the living map, with Gelert floating over it */}
           <div className="relative">
-            <div className="oj-glow absolute -inset-10 -z-10" aria-hidden="true" />
-            <a href={LINKS.gelert} className="group block overflow-hidden rounded-xl border border-white/10 bg-[#0b120e] shadow-2xl shadow-black/60 transition-transform duration-500 hover:-translate-y-1">
-              <div className="flex items-center gap-1.5 border-b border-white/5 px-4 py-2.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                <span className="ml-3 truncate rounded bg-white/5 px-3 py-0.5 font-mono text-[11px] text-zinc-400">gelert.osintjourno.com</span>
-              </div>
-              <Image src="/work/gelert.jpg" alt="Gelert's home page: a hound inside a ring of gold knotwork beside the words Check before you conclude, above a grid of verification tools" width={1600} height={1000} className="w-full" priority />
-            </a>
-            <a href={LINKS.expo} className="absolute -bottom-10 -left-4 hidden w-56 overflow-hidden rounded-lg border border-white/10 bg-[#0b120e] shadow-xl shadow-black/70 transition-transform hover:-translate-y-1 sm:block lg:-left-10">
-              <Image src="/work/expo-arrival-gate.jpg" alt="The OSINT Expo entrance at night" width={1200} height={675} className="w-full" />
-              <span className="block px-3 py-2 text-[11px] text-zinc-300"><span className="font-semibold text-white">OSINT Expo</span> · a free 3D game</span>
+            <div className="oj-glow absolute -inset-6 -z-10" aria-hidden="true" />
+            <HeroScene />
+            <p className="pointer-events-none absolute bottom-2 right-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">Hover a ship or a plane</p>
+            <a href={LINKS.gelert} data-tilt className="oj-float absolute -bottom-6 left-0 hidden w-64 overflow-hidden rounded-xl border border-white/10 bg-[#0b120e]/95 shadow-2xl shadow-black/70 backdrop-blur sm:block">
+              <Image src="/work/gelert.jpg" alt="Gelert's home page" width={1600} height={1000} className="w-full" priority />
+              <span className="block px-3 py-2.5 text-[12px] text-zinc-300"><span className="font-semibold text-white">Gelert</span> · 13 tools, one page <Icon name="arrow-up-right" className="text-accent" /></span>
             </a>
           </div>
         </section>
 
         {/* ------------------------------------------------ what we do */}
-        <section className="border-y border-white/5 bg-white/[0.015]">
-          <div className="mx-auto grid max-w-7xl gap-px px-5 sm:px-8 md:grid-cols-3">
+        <section className="relative overflow-hidden border-y border-white/5 bg-white/[0.015]">
+          <div className="relative mx-auto grid max-w-7xl gap-px px-5 sm:px-8 md:grid-cols-3">
             {[
               ["graduation-cap", "We teach", "Free field guides, a 3D game that teaches by doing, and training for journalists and newsrooms: from first searches to satellite imagery, ship tracking and AI verification."],
               ["cpu", "We build", "Open-source tools that run in the browser and keep files on your computer, AI models we train ourselves, open datasets, and skills that teach AI agents to verify carefully."],
               ["newspaper", "We investigate", "Open-source investigations into conflict, sanctions, shipping and surveillance, with the method shown, for our own channels and for partner outlets."],
             ].map(([icon, title, text]) => (
-              <div key={title} className="py-10 md:px-8 md:first:pl-0 md:last:pr-0">
+              <div key={title} data-reveal className="py-10 md:px-8 md:first:pl-0 md:last:pr-0">
                 <Icon name={icon} className="text-2xl text-accent" />
                 <h2 className="mt-4 font-display text-xl font-semibold text-white">{title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
@@ -151,12 +158,12 @@ export default async function Home() {
 
         {/* ------------------------------------------------ flagships */}
         <section id="build" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
-          <p className="oj-kicker">What we&apos;ve built</p>
+          <div data-reveal><p className="oj-kicker">What we&apos;ve built</p>
           <h2 className="oj-h2">Free tools for checking what you see.</h2>
-          <p className="oj-lede">Each one runs in your browser, keeps your files on your computer, and says plainly what it can&apos;t prove.</p>
+          <p className="oj-lede">Each one runs in your browser, keeps your files on your computer, and says plainly what it can&apos;t prove.</p></div>
 
           <div className="mt-12 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-            <a href={LINKS.gelert} className="oj-card group lg:row-span-2">
+            <a data-reveal data-tilt href={LINKS.gelert} className="oj-card group lg:row-span-2">
               <div className="overflow-hidden rounded-lg border border-white/5"><Image src="/work/gelert-case.jpg" alt="Gelert with a ship-spotter result open and the case file beside it" width={1200} height={750} className="w-full transition-transform duration-700 group-hover:scale-[1.02]" /></div>
               <div className="mt-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent"><Icon name="sparkles" /> Flagship · new</div>
               <h3 className="mt-2 font-display text-2xl font-semibold text-white">Gelert: check before you conclude</h3>
@@ -165,7 +172,7 @@ export default async function Home() {
               </p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">gelert.osintjourno.com <Icon name="arrow-up-right" /></span>
             </a>
-            <a href={LINKS.expo} className="oj-card group">
+            <a data-reveal data-tilt href={LINKS.expo} className="oj-card group">
               <div className="grid grid-cols-2 gap-2 overflow-hidden rounded-lg">
                 <Image src="/work/expo-the-hall.jpg" alt="Inside OSINT Expo: the hall with the timeline of investigations" width={1200} height={675} className="h-full w-full rounded object-cover" />
                 <Image src="/work/expo-lesson-geolocation.jpg" alt="A geolocation lesson inside OSINT Expo" width={1200} height={675} className="h-full w-full rounded object-cover" />
@@ -174,7 +181,7 @@ export default async function Home() {
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">A free 3D game you walk around in your browser: ten stalls, hands-on labs, a case to solve, CTFs and talks. Open-source investigation, learned by doing.</p>
               <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">Play it <Icon name="arrow-up-right" /></span>
             </a>
-            <a href={LINKS.globe} className="oj-card group">
+            <a data-reveal data-tilt href={LINKS.globe} className="oj-card group">
               <div className="overflow-hidden rounded-lg"><Image src="/work/osint-globe.jpg" alt="The OSINT Globe, with ten countries that have source lists highlighted" width={1000} height={562} className="w-full" /></div>
               <h3 className="mt-5 font-display text-xl font-semibold text-white">OSINT Globe</h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">Pick a country, get its checked list of public records: company registers, courts, procurement, sanctions. Ten countries and 1,757 sources so far, every link dated.</p>
@@ -191,7 +198,7 @@ export default async function Home() {
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map((t) => (
-              <div key={t.name} className="flex flex-col rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-accent/40">
+              <div key={t.name} data-reveal data-tilt className="flex flex-col rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-accent/40">
                 <div className="flex items-center justify-between">
                   <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent/10 text-accent"><Icon name={t.icon} className="text-lg" /></span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{t.tag}</span>
@@ -242,14 +249,58 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* ------------------------------------------------ visual storytelling */}
+        <section id="visuals" className="relative scroll-mt-24 overflow-hidden border-y border-white/5 bg-[#070c0a]">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+            <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="oj-kicker">Visual storytelling</p>
+                <h2 className="oj-h2">We turn evidence into graphics people can follow.</h2>
+                <p className="oj-lede">Track maps that show a ship going dark. Shadow diagrams that test a claimed time. 3D scenes of where a video was filmed. Every graphic carries its sources, and we build them for your stories too.</p>
+              </div>
+              <Link href="/#pitch" className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-black hover:bg-white"><Icon name="pen-tool" /> Commission a graphic</Link>
+            </div>
+            <div className="mt-12 grid items-start gap-5 lg:grid-cols-[1fr_1.35fr]">
+              <div className="grid gap-5">
+              <figure data-reveal className="oj-card">
+                <BeforeAfter before="/visuals/lahaina-before.jpg" after="/visuals/lahaina-after.jpg" beforeLabel="Before · 29 Jul 2023" afterLabel="After · 18 Aug 2023" alt="Satellite images of Lahaina, Maui, before and after the August 2023 wildfire" />
+                <figcaption className="mt-4">
+                  <span className="font-display text-lg font-semibold text-white">Before and after: Lahaina, Maui</span>
+                  <span className="mt-1 block text-[13px] leading-relaxed text-zinc-400">Drag the divide. 30 m satellite images, so single buildings aren&apos;t visible. Imagery: NASA HLS (Sentinel-2) via NASA GIBS; contains modified Copernicus Sentinel data 2023.</span>
+                </figcaption>
+              </figure>
+              <a href="https://github.com/Ghongha007/osint-visuals" data-reveal data-tilt className="group overflow-hidden rounded-xl border border-white/[0.08] bg-black/30">
+                <Image src="/visuals/scroll-story.jpg" alt="A scroll story: a map of Lahaina beside a satellite image, with a caption explaining resolution" width={1000} height={458} className="aspect-[16/8] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                <div className="p-4"><h3 className="font-semibold text-white group-hover:text-accent">Scroll stories</h3><p className="mt-1 text-[13px] leading-relaxed text-zinc-400">A story that moves as the reader scrolls: map, imagery and captions, each step sourced.</p></div>
+              </a>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {VISUALS.map((v, i) => (
+                  <a key={v.title} href={v.href} data-reveal data-tilt style={{ ["--d" as string]: `${(i % 2) * 0.08}s` }} className={`group overflow-hidden rounded-xl border border-white/[0.08] bg-black/30 ${v.wide ? "sm:col-span-2" : ""}`}>
+                    <div className="relative overflow-hidden">
+                      <Image src={v.src} alt={v.alt} width={1000} height={v.wide ? 562 : 625} className={`w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${v.wide ? "aspect-[16/8] object-[50%_55%]" : "aspect-[4/3] object-top"}`} />
+                      {v.demo && <span className="absolute right-2 top-2 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-zinc-300">Demo data</span>}
+                    </div>
+                    <div className="p-4">
+                      <h3 className="font-semibold text-white group-hover:text-accent">{v.title}</h3>
+                      <p className="mt-1 text-[13px] leading-relaxed text-zinc-400">{v.text}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+            <p className="mt-8 text-sm text-zinc-500">Made with <a href="https://github.com/Ghongha007/osint-visuals" className="text-accent hover:text-white">osint-visuals</a>, our open-source agent skills for evidence graphics, plus the scenes and animations of <a href={LINKS.expo} className="text-accent hover:text-white">OSINT Expo</a>.</p>
+          </div>
+        </section>
+
         {/* ------------------------------------------------ services */}
         <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
           <p className="oj-kicker">Work with us</p>
           <h2 className="oj-h2">Pitch us a task. We&apos;ll build it, teach it or investigate it.</h2>
           <p className="oj-lede">Our tools stay free. For newsrooms, NGOs, universities and companies anywhere in the world, we take on paid work:</p>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
-              <div key={s.title} className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-6">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((s, i) => (
+              <div key={s.title} data-reveal data-tilt style={{ ["--d" as string]: `${(i % 4) * 0.07}s` }} className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-6">
                 <Icon name={s.icon} className="text-2xl text-accent" />
                 <h3 className="mt-4 font-display text-lg font-semibold text-white">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.text}</p>
@@ -278,7 +329,7 @@ export default async function Home() {
             </div>
             <div className="mt-12 grid gap-5 md:grid-cols-2">
               {INVESTIGATIONS.map((a) => (
-                <a key={a.href} href={a.href} className="oj-card group flex flex-col">
+                <a key={a.href} href={a.href} data-reveal data-tilt className="oj-card group flex flex-col">
                   {a.image && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={a.image} alt="" loading="lazy" className="mb-5 aspect-[16/8] w-full rounded-lg border border-white/5 object-cover opacity-90 transition-opacity group-hover:opacity-100" />
@@ -312,7 +363,7 @@ export default async function Home() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {posts.map((p) => (
-              <a key={p.link} href={p.link} className="oj-card group flex flex-col">
+              <a key={p.link} href={p.link} data-reveal data-tilt className="oj-card group flex flex-col">
                 {p.image && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.image} alt="" loading="lazy" className="mb-5 aspect-[16/9] w-full rounded-lg border border-white/5 object-cover" />
@@ -334,6 +385,20 @@ export default async function Home() {
                 <span><span className="block font-semibold text-white">{title}</span><span className="mt-1 block text-[13px] text-zinc-400">{text}</span></span>
               </a>
             ))}
+          </div>
+        </section>
+
+        {/* ------------------------------------------------ closing: the tree */}
+        <section className="relative overflow-hidden border-t border-white/5">
+          <div className="px-5 pt-16 text-center">
+            <p data-reveal className="oj-kicker">Our method</p>
+            <h2 data-reveal className="mx-auto mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">Every finding grows from its sources.</h2>
+            <p data-reveal className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">Each lead branches from a record you can open: a register, an image, a track, a document. We show the roots, so anyone can follow them.</p>
+          </div>
+          <TreeOfLinks className="pointer-events-none mx-auto -mt-2 block h-[380px] w-full max-w-5xl sm:h-[480px]" />
+          <div className="relative -mt-4 flex flex-wrap justify-center gap-3 px-5 pb-16">
+            <Link href="/#pitch" className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-black hover:bg-white"><Icon name="send" /> Pitch us a task</Link>
+            <a href={LINKS.substack} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white hover:border-accent/60"><Icon name="newspaper" /> Read our guides</a>
           </div>
         </section>
 

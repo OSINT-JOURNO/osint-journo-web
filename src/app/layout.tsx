@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import GlitterCursor from "@/components/GlitterCursor";
+import Motion from "@/components/Motion";
 
 const siteUrl = "https://osintjourno.com";
 
@@ -157,6 +159,8 @@ export default function RootLayout({
       </head>
       <body className="antialiased" suppressHydrationWarning={true}>
         {children}
+        <GlitterCursor />
+        <Motion />
         {/* Iconify for span.iconify icons (OSINT landing page) */}
         <Script
           src="https://code.iconify.design/3/3.1.0/iconify.min.js"

@@ -20,6 +20,7 @@ export const LINKS = {
 export const NAV = [
   { href: "/#build", label: "Tools" },
   { href: "/#ai", label: "OSINT + AI" },
+  { href: "/#visuals", label: "Visuals" },
   { href: "/#services", label: "Work with us" },
   { href: "/#investigations", label: "Investigations" },
   { href: "/#learn", label: "Learn" },
