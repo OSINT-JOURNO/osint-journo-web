@@ -20,7 +20,7 @@ export default function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <a href={LINKS.gelert} className="hidden rounded-md border border-white/10 px-3.5 py-2 text-[13px] text-zinc-200 transition-colors hover:border-accent/60 hover:text-white sm:inline-block">Open Gelert</a>
-          <a href={`mailto:${LINKS.email}`} className="rounded-md bg-accent px-3.5 py-2 text-[13px] font-semibold text-black transition-colors hover:bg-white">Pitch us</a>
+          <Link href="/#pitch" className="rounded-md bg-accent px-3.5 py-2 text-[13px] font-semibold text-black transition-colors hover:bg-white">Pitch us</Link>
         </div>
       </div>
       <nav aria-label="Main, small screens" className="flex gap-1 overflow-x-auto border-t border-white/5 px-3 py-1.5 text-[12px] text-zinc-400 lg:hidden">

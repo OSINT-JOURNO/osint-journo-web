@@ -256,7 +256,7 @@ export default async function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-10 grid gap-10 rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div id="pitch" className="mt-10 grid scroll-mt-24 gap-10 rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <h3 className="font-display text-2xl font-semibold text-white">Tell us what you need.</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">Send a short pitch: who you are, what you want made, taught or found, and by when. We reply to every one.</p>

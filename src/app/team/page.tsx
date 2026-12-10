@@ -76,7 +76,10 @@ export default function TeamPage() {
             <h2 className="font-display text-xl font-semibold text-white">Have a task for us?</h2>
             <p className="mt-1 text-sm text-zinc-400">Dashboards, guides, courses, training, graphics, tools or an investigation: pitch us.</p>
           </div>
-          <a href={`mailto:${LINKS.email}`} className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-black hover:bg-white"><Icon name="mail" /> {LINKS.email}</a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="/#pitch" className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-black hover:bg-white"><Icon name="send" /> Send a pitch</a>
+            <span className="text-sm text-zinc-400">or write to <a className="text-accent hover:text-white" href={`mailto:${LINKS.email}`}>{LINKS.email}</a></span>
+          </div>
         </div>
       </main>
       <SiteFooter />
