@@ -7,11 +7,11 @@ const siteUrl = "https://osintjourno.com";
 export const metadata: Metadata = {
   // Basic SEO
   title: {
-    default: "OSINT JOURNO | Open Source Intelligence & Investigative Journalism",
+    default: "OSINT JOURNO | Open-source investigation and AI tools for journalism",
     template: "%s | OSINT JOURNO",
   },
   description:
-    "OSINT JOURNO is a collective of open-source intelligence analysts and investigative journalists. We verify the unverifiable and track the untraceable using satellite imagery, digital forensics, and public data.",
+    "OSINT JOURNO teaches open-source investigation, builds free AI-assisted tools for journalists (Gelert, OSINT Expo, OSINT Globe) and works with newsrooms worldwide on investigations, training and custom builds.",
   keywords: [
     "OSINT",
     "Open Source Intelligence",
@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     "Intelligence Analysis",
     "Cyber Investigation",
     "Data Analysis",
+    "AI tools for journalists",
+    "OSINT training",
+    "Gelert",
+    "OSINT Expo",
   ],
   authors: [{ name: "OSINT JOURNO Team", url: siteUrl }],
   creator: "OSINT JOURNO",
@@ -40,15 +44,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "OSINT JOURNO",
-    title: "OSINT JOURNO | Open Source Intelligence & Investigative Journalism",
+    title: "OSINT JOURNO | Open-source investigation and AI tools for journalism",
     description:
-      "We are a collective of open-source intelligence analysts and investigative journalists. We verify the unverifiable and track the untraceable.",
+      "We teach open-source investigation, build free AI-assisted tools for journalists, and work with newsrooms worldwide.",
     images: [
       {
-        url: `${siteUrl}/logo.png`,
-        width: 512,
-        height: 512,
-        alt: "OSINT JOURNO Logo",
+        url: `${siteUrl}/og.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "OSINT JOURNO: open-source investigation, built for the age of AI",
       },
     ],
   },
@@ -58,10 +62,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@osint_journo",
     creator: "@osint_journo",
-    title: "OSINT JOURNO | Open Source Intelligence & Investigative Journalism",
+    title: "OSINT JOURNO | Open-source investigation and AI tools for journalism",
     description:
-      "We are a collective of open-source intelligence analysts and investigative journalists. Decoding the digital footprint.",
-    images: [`${siteUrl}/logo.png`],
+      "We teach open-source investigation, build free AI-assisted tools for journalists, and work with newsrooms worldwide.",
+    images: [`${siteUrl}/og.jpg`],
   },
 
   // Robots and Indexing
@@ -93,32 +97,26 @@ const jsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
   description:
-    "A collective of open-source intelligence analysts and investigative journalists dedicated to exposing corruption, tracking conflicts, and verifying truth through open-source intelligence.",
+    "OSINT JOURNO teaches open-source investigation, builds free AI-assisted tools for journalists, and works with newsrooms worldwide on investigations, training and custom builds.",
   foundingDate: "2024",
   sameAs: [
     "https://x.com/osint_journo",
     "https://www.linkedin.com/company/osint-journo",
     "https://github.com/OSINT-JOURNO/",
-    "https://medium.com/osint-journo/",
+    "https://www.instagram.com/osint_journo/",
+    "https://osintjourno.substack.com",
+    "https://huggingface.co/OSINT-JOURNO",
   ],
   contactPoint: {
     "@type": "ContactPoint",
     email: "team@osintjourno.com",
-    contactType: "customer service",
+    contactType: "pitches and partnerships",
   },
   offers: [
-    {
-      "@type": "Offer",
-      name: "OSINT Investigation Services",
-      description:
-        "Professional investigation services using open-source intelligence for journalists, legal teams, and organizations.",
-    },
-    {
-      "@type": "Offer",
-      name: "OSINT Training",
-      description:
-        "Comprehensive training programs covering geolocation, social media intelligence, and digital forensics.",
-    },
+    { "@type": "Offer", name: "Custom dashboards and tools", description: "Verification dashboards, command-line tools and automations built for a newsroom's work." },
+    { "@type": "Offer", name: "Guides, courses and training", description: "Custom field guides, courses and workshops in open-source investigation and AI verification." },
+    { "@type": "Offer", name: "Graphics and animations", description: "Sourced evidence graphics and explainer animations." },
+    { "@type": "Offer", name: "Commissioned investigations", description: "Open-source investigations and stories for partner outlets." },
   ],
 };
 

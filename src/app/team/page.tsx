@@ -1,259 +1,85 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import Icon from "@/components/Icon";
+import { LINKS } from "@/lib/site";
 
+export const metadata: Metadata = {
+  title: "Team",
+  description: "The people behind OSINT JOURNO: investigation, engineering and security.",
+  alternates: { canonical: "https://osintjourno.com/team" },
+};
+
+const TEAM = [
+  {
+    name: "Dipti Yadav",
+    role: "Chief Investigation Officer",
+    image: "/team/dipti.jpg",
+    text: "OSINT journalist. Leads OSINT JOURNO's investigations and builds its open-source tools, including Gelert and OSINT Expo. Formerly an OSINT reporter at India Today, with 80+ bylined stories; spoke at the SANS OSINT Summit 2025.",
+    focus: ["Geolocation and satellite imagery", "Ship and aircraft tracking", "Sanctions and corporate records", "AI tools for verification"],
+    links: [["LinkedIn", "https://www.linkedin.com/in/dydiptiyadav07/", "linkedin"], ["GitHub", LINKS.githubDipti, "github"], ["Portfolio", LINKS.portfolioDipti, "globe"]],
+  },
+  {
+    name: "Vivek Yadav",
+    role: "Chief Information Security Officer",
+    image: "/team/vivek.jpg",
+    text: "Performs continuous security testing powered by OSINT insights.",
+    focus: ["Security testing", "OSINT for security"],
+    links: [["LinkedIn", "https://www.linkedin.com/in/vyvivekyadav04/", "linkedin"]],
+  },
+  {
+    name: "Madhav Yadav",
+    role: "Chief Technology Officer",
+    image: "/team/madhav.jpg",
+    text: "Architects resilient infrastructure for real-world threats.",
+    focus: ["Infrastructure", "Engineering"],
+    links: [["LinkedIn", "https://linkedin.com/in/mymadhavyadav07", "linkedin"]],
+  },
+] as const;
 
 export default function TeamPage() {
-  const teamMembers = [
-    {
-      name: "Rahul Kumar",
-      codename: "RAHUL_K",
-      role: "CEO & Founder",
-      focus: "Building Scalable Growth Through Vision & Execution",
-      location: "Delhi, IN",
-      status: "ONLINE",
-      image: "/rahul.png",
-      briefUrl: "https://www.linkedin.com/in/rrahulkumark/",
-    },
-    {
-      name: "Vivek Yadav",
-      codename: "VIVEK_Y",
-      role: "CISO",
-      focus: "Performing continuous security testing powered by OSINT insights",
-      location: "Delhi, IN",
-      status: "ONLINE",
-      image: "/vivek.png",
-      briefUrl: "https://www.linkedin.com/in/vyvivekyadav04/",
-    },
-    {
-      name: "Dipti Yadav",
-      codename: "DIPTI_Y",
-      role: "CIO",
-      focus: "Tracing people, money, and influence through open data",
-      location: "Delhi, IN",
-      status: "ONLINE",
-      image: "/dipti.png",
-      briefUrl: "https://www.linkedin.com/in/dydiptiyadav07/",
-    },
-    {
-      name: "Madhav Yadav",
-      codename: "MADHAV_Y",
-      role: "CTO",
-      focus: "Architecting resilient infrastructure for real-world threats",
-      location: "Delhi, IN",
-      status: "ONLINE",
-      image: "/madhav.png",
-      briefUrl: "https://linkedin.com/in/mymadhavyadav07",
-    },
-  ] as const;
-
   return (
-    <div className="bg-zinc-950 text-zinc-300 font-sans antialiased min-h-screen flex flex-col selection-lime relative overflow-x-hidden dark">
-      {/* Subtle grid + CRT overlay to match main site */}
-      <div className="fixed inset-0 pointer-events-none z-0 bg-[size:30px_30px] bg-grid-dark opacity-40" />
-      <div className="fixed inset-0 crt-overlay z-40 pointer-events-none" />
+    <div className="relative min-h-screen overflow-x-hidden bg-[#060a08] font-sans text-zinc-300 antialiased selection-lime">
+      <div aria-hidden="true" className="oj-bg pointer-events-none fixed inset-0 z-0" />
+      <SiteHeader />
+      <main className="relative z-10 mx-auto max-w-7xl px-5 pb-24 pt-16 sm:px-8">
+        <p className="oj-kicker">Team</p>
+        <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl">
+          The people behind the <span className="oj-gradient-text">signal.</span>
+        </h1>
+        <p className="oj-lede">Investigation, engineering and security, working with journalists and newsrooms across the world.</p>
 
-      {/* Top System Bar */}
-      <div className="bg-black/80 border-b border-zinc-800 backdrop-blur-md text-[10px] font-mono uppercase tracking-widest text-zinc-500 flex justify-between px-4 py-1.5 relative z-50">
-        <div className="flex items-center gap-4">
-          <span className="text-accent flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-accent rounded-sm animate-pulse" />
-            OSINT_JOURNO_TEAM
-          </span>
-          <span className="hidden sm:inline">NODE: CORE_UNIT_ALPHA</span>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {TEAM.map((m) => (
+            <article key={m.name} className="oj-card flex flex-col">
+              <div className="overflow-hidden rounded-xl border border-white/5">
+                <Image src={m.image} alt={`Portrait of ${m.name}`} width={750} height={750} className="aspect-square w-full object-cover" />
+              </div>
+              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{m.role}</p>
+              <h2 className="mt-1.5 font-display text-2xl font-semibold text-white">{m.name}</h2>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{m.text}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {m.focus.map((f) => <li key={f} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{f}</li>)}
+              </ul>
+              <div className="mt-5 flex flex-wrap gap-4 border-t border-white/5 pt-4 text-sm">
+                {m.links.map(([label, href, icon]) => (
+                  <a key={label} href={href} className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-accent"><Icon name={icon} /> {label}</a>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
-        <div className="flex items-center gap-4">
-          <span className="hidden sm:inline">ACCESS: INTERNAL</span>
-          <a href="/" className="hover:text-accent cursor-pointer transition-colors">
-            RETURN_INDEX
-          </a>
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-5 rounded-2xl border border-accent/20 bg-accent/[0.06] p-8 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-white">Have a task for us?</h2>
+            <p className="mt-1 text-sm text-zinc-400">Dashboards, guides, courses, training, graphics, tools or an investigation: pitch us.</p>
+          </div>
+          <a href={`mailto:${LINKS.email}`} className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-black hover:bg-white"><Icon name="mail" /> {LINKS.email}</a>
         </div>
-      </div>
-
-      {/* Compact header bar consistent with verify-certificate */}
-      <header className="sticky top-6 md:top-8 z-40 max-w-7xl mx-auto w-full px-4 sm:px-8">
-        <div className="border border-zinc-800 bg-zinc-950/80 backdrop-blur flex items-center justify-between px-4 sm:px-6 py-3">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-zinc-900 border border-zinc-700 flex items-center justify-center relative overflow-hidden">
-              <span
-                className="iconify text-accent text-lg"
-                data-icon="lucide:users"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display font-semibold text-sm tracking-tight text-white">
-                CORE_TEAM
-              </span>
-              <span className="font-mono text-[9px] tracking-[0.25em] text-zinc-500">
-                HUMAN_NETWORK
-              </span>
-            </div>
-          </div>
-
-          <a
-            href="/"
-            className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 hover:text-accent flex items-center gap-1"
-          >
-            <span className="iconify" data-icon="lucide:arrow-left" />
-            BACK_TO_GRID
-          </a>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="flex-grow max-w-7xl mx-auto w-full border-x border-zinc-800 mt-6 md:mt-10 relative z-10 bg-zinc-950/60">
-        {/* Hero */}
-        <section className="border-b border-t border-zinc-800 p-6 sm:p-10 lg:p-14 relative overflow-hidden">
-          <div className="absolute inset-y-0 right-0 w-48 sm:w-64 opacity-10 pointer-events-none flex items-center justify-center">
-            <span
-              className="iconify text-6xl sm:text-7xl text-zinc-700"
-              data-icon="lucide:radar"
-            />
-          </div>
-
-          <div className="relative z-10 max-w-2xl">
-            <p className="font-mono text-[10px] text-accent tracking-[0.3em] uppercase mb-4">
-              /// ORGANIZATION_MANIFEST
-            </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-semibold text-white tracking-tight leading-[1.1] mb-4">
-              People behind the <span className="text-accent">signal.</span>
-            </h1>
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xl">
-              A distributed cell of analysts, journalists and engineers working across
-              time zones. Intelligence built from the ground up, no shortcuts. 
-            </p>
-          </div>
-        </section>
-
-        {/* Team Grid */}
-        <section className="p-6 sm:p-10 lg:p-12">
-          <div className="flex items-center justify-between mb-6 sm:mb-8">
-            <div>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500 flex items-center gap-2">
-                <span className="iconify text-accent" data-icon="lucide:shield" />
-                ACTIVE_PERSONNEL_REGISTRY
-              </h2>
-              <p className="text-[11px] text-zinc-500 mt-2">
-                {teamMembers.length.toString().padStart(2, "0")} records • auto‑synced
-              </p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2 text-[10px] font-mono text-zinc-500">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <span>INTERNAL USE ONLY</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
-            {teamMembers.map((member) => (
-              <article
-                key={member.codename}
-                className="group border border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900/70 hover:border-accent/60 transition-colors duration-300 p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden"
-              >
-                {/* Small hover thumbnail in top-right, inside card */}
-                <div
-                  className="
-                    pointer-events-none
-                    absolute
-                    top-3 right-3
-                    opacity-0
-                    group-hover:opacity-100
-                    transition-opacity duration-300
-                    z-20
-                  "
-                >
-                  <div
-                    className="
-                      w-24 h-24
-                      sm:w-28 sm:h-28
-                      border border-accent/60
-                      bg-black/80
-                      shadow-lg shadow-accent/20
-                      p-0.5 rounded-sm
-                      overflow-hidden
-                    "
-                  >
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        sizes="(max-width: 640px) 96px, (max-width: 1024px) 112px, 112px"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-                {/* Accent corner bar */}
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                <header className="relative z-10 mb-4 flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-mono text-[10px] text-accent mb-1">
-                      {member.codename}
-                    </div>
-                    <h3 className="font-display text-sm sm:text-base text-white">
-                      {member.name}
-                    </h3>
-                    <p className="text-[11px] text-zinc-300 mt-1">{member.role}</p>
-                  </div>
-
-                  <div className="flex flex-col items-end gap-1">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700/80 px-2 py-0.5 text-[9px] font-mono text-zinc-200 bg-black/40">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full"
-                        style={{
-                          backgroundColor:
-                            member.status === "ONLINE"
-                              ? "#a3e635"
-                              : member.status === "SECURE"
-                              ? "#22c55e"
-                              : "#fbbf24",
-                        }}
-                      />
-                      {member.status}
-                    </span>
-                    <span className="text-[10px] font-mono text-zinc-300 bg-black/40 px-1.5 py-0.5 rounded">
-                      {member.location}
-                    </span>
-                  </div>
-                </header>
-
-                <p className="relative z-10 text-[11px] text-zinc-200 leading-relaxed mb-4">
-                  {member.focus}
-                </p>
-
-                <footer className="relative z-10 flex items-center justify-between text-[10px] font-mono text-zinc-300 pt-3 border-t border-zinc-800/70">
-                  <div className="flex items-center gap-1.5">
-                    <span className="iconify text-xs" data-icon="lucide:network" />
-                    <span>TRUST_SCORE: 0xA9</span>
-                  </div>
-                  <a
-                    href={member.briefUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-zinc-300 hover:text-accent transition-colors"
-                  >
-                    VIEW_BRIEF
-                    <span
-                      className="iconify text-xs"
-                      data-icon="lucide:arrow-up-right"
-                    />
-                  </a>
-                </footer>
-              </article>
-            ))}
-          </div>
-        </section>
       </main>
-
-      {/* Slim footer banner to stay consistent with theme */}
-      <footer className="bg-black border-t border-zinc-800 py-4 px-4 sm:px-8 relative z-20">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] font-mono text-zinc-600">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            <span>OSINT_JOURNO // CORE_TEAM_MANIFEST</span>
-          </div>
-          <span>Last sync: &lt;anonymized&gt;</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

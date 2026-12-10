@@ -15,7 +15,7 @@
   --color-zinc-900: #18181b;
   --color-zinc-950: #09090b;
 
-  --color-accent: #a3e635;
+  --color-accent: #6fd35a;
 
   /* Backgrounds */
   --background-image-grid-dark:
@@ -59,11 +59,11 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a3e635;
+  background: #6fd35a;
 }
 
 .selection-lime ::selection {
-  background-color: #a3e635;
+  background-color: #6fd35a;
   color: #000000;
 }
 
@@ -201,3 +201,25 @@
 .animate-pulse-slow {
   animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+
+/* ---------------------------------------------------------------- the 2026 redesign */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.oj-bg {
+  background:
+    radial-gradient(900px 520px at 85% -5%, rgba(111, 211, 90, 0.14), transparent 70%),
+    radial-gradient(700px 480px at -10% 30%, rgba(111, 211, 90, 0.06), transparent 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1.4px) 0 0 / 26px 26px;
+  -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.35) 70%);
+  mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.35) 70%);
+}
+.oj-glow { background: radial-gradient(closest-side, rgba(111, 211, 90, 0.22), transparent); filter: blur(10px); }
+.oj-gradient-text { background: linear-gradient(100deg, #b9f5a8, #6fd35a 45%, #e0b85c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.oj-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6fd35a; }
+.oj-h2 { margin-top: 0.75rem; max-width: 46rem; font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+.oj-lede { margin-top: 1rem; max-width: 40rem; font-size: 1rem; line-height: 1.65; color: #a1a1aa; }
+.oj-card { display: block; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.02); padding: 1.25rem; transition: border-color .25s, background .25s, transform .25s; }
+a.oj-card:hover { border-color: rgba(111, 211, 90, 0.45); background: rgba(111, 211, 90, 0.035); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { a.oj-card:hover { transform: none; } }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid #6fd35a; outline-offset: 3px; border-radius: 6px; }
