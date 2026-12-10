@@ -7,7 +7,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-white/5 bg-[#060a08]/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="group flex items-center gap-3" aria-label="OSINT JOURNO, home">
-          <Image src="/logo.png" alt="" width={34} height={34} className="rounded-md" priority />
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-accent/30 bg-accent/10 shadow-[0_0_16px_rgba(111,211,90,.35)] transition-shadow duration-300 group-hover:shadow-[0_0_24px_rgba(111,211,90,.6)]"><Image src="/logo.png" alt="" width={26} height={26} className="rounded-md" priority /></span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-[17px] font-bold tracking-tight text-white">OSINT JOURNO</span>
             <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.28em] text-accent/80">OSINT · AI · Journalism</span>
