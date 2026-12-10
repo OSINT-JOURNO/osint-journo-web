@@ -5,8 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import PitchForm from "@/components/PitchForm";
 import Icon from "@/components/Icon";
 import { LINKS } from "@/lib/site";
-import HeroScene from "@/components/HeroScene";
-import TreeOfLinks from "@/components/TreeOfLinks";
+import HeroTree from "@/components/HeroTree";
 import BeforeAfter from "@/components/BeforeAfter";
 
 export const revalidate = 3600; // the Substack list is fetched again at most once an hour
@@ -127,15 +126,10 @@ export default async function Home() {
             </dl>
           </div>
 
-          {/* the living map, with Gelert floating over it */}
+          {/* the tree of what we do: hover the branches, click a skill */}
           <div className="relative">
-            <div className="oj-glow absolute -inset-6 -z-10" aria-hidden="true" />
-            <HeroScene />
-            <p className="pointer-events-none absolute bottom-2 right-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">Hover a ship or a plane</p>
-            <a href={LINKS.gelert} data-tilt className="oj-float absolute -bottom-6 left-0 hidden w-64 overflow-hidden rounded-xl border border-white/10 bg-[#0b120e]/95 shadow-2xl shadow-black/70 backdrop-blur sm:block">
-              <Image src="/work/gelert.jpg" alt="Gelert's home page" width={1600} height={1000} className="w-full" priority />
-              <span className="block px-3 py-2.5 text-[12px] text-zinc-300"><span className="font-semibold text-white">Gelert</span> · 13 tools, one page <Icon name="arrow-up-right" className="text-accent" /></span>
-            </a>
+            <div className="oj-glow absolute inset-6 -z-10" aria-hidden="true" />
+            <HeroTree />
           </div>
         </section>
 
@@ -388,15 +382,14 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ------------------------------------------------ closing: the tree */}
+        {/* ------------------------------------------------ closing */}
         <section className="relative overflow-hidden border-t border-white/5">
           <div className="px-5 pt-16 text-center">
             <p data-reveal className="oj-kicker">Our method</p>
             <h2 data-reveal className="mx-auto mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">Every finding grows from its sources.</h2>
             <p data-reveal className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">Each lead branches from a record you can open: a register, an image, a track, a document. We show the roots, so anyone can follow them.</p>
           </div>
-          <TreeOfLinks className="pointer-events-none mx-auto -mt-2 block h-[380px] w-full max-w-5xl sm:h-[480px]" />
-          <div className="relative -mt-4 flex flex-wrap justify-center gap-3 px-5 pb-16">
+          <div className="relative mt-8 flex flex-wrap justify-center gap-3 px-5 pb-16">
             <Link href="/#pitch" className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-black hover:bg-white"><Icon name="send" /> Pitch us a task</Link>
             <a href={LINKS.substack} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white hover:border-accent/60"><Icon name="newspaper" /> Read our guides</a>
           </div>

@@ -231,17 +231,11 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 [data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(111, 211, 90, 0.10), transparent 45%); }
 [data-tilt]:hover::after { opacity: 1; }
-.oj-tree .oj-branch { stroke-dasharray: 1; stroke-dashoffset: 1; animation: oj-draw 1.6s ease-out forwards; }
-.oj-tree .oj-node { opacity: 0; transform-box: fill-box; transform-origin: center; animation: oj-pop .6s ease-out forwards, oj-glimmer 4.5s ease-in-out infinite; }
-@keyframes oj-draw { to { stroke-dashoffset: 0; } }
-@keyframes oj-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
-@keyframes oj-glimmer { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .oj-float { animation: oj-float 7s ease-in-out infinite; }
 @keyframes oj-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .oj-shimmer { background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.08) 50%, transparent 70%) -200% 0 / 200% 100% no-repeat; animation: oj-shimmer 6s ease-in-out infinite; }
 @keyframes oj-shimmer { 0%, 60% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .oj-tree .oj-branch { animation: none; stroke-dashoffset: 0; } .oj-tree .oj-node { animation: none; opacity: .8; }
   .oj-float, .oj-shimmer { animation: none; }
 }
