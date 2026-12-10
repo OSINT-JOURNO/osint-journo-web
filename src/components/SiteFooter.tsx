@@ -17,7 +17,7 @@ export default function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <div className="mb-4 flex items-center gap-2.5">
-              <Image src="/logo.png" alt="" width={26} height={26} className="rounded" />
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 shadow-[0_0_18px_rgba(111,211,90,.35)]"><Image src="/logo.png" alt="" width={36} height={36} className="rounded" /></span>
               <span className="font-display font-bold text-white">OSINT JOURNO</span>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-zinc-500">
