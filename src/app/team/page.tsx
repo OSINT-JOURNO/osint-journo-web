@@ -52,9 +52,23 @@ export default function TeamPage() {
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {TEAM.map((m) => (
-            <article key={m.name} className="oj-card flex flex-col">
-              <div className="overflow-hidden rounded-xl border border-white/5">
-                <Image src={m.image} alt={`Portrait of ${m.name}`} width={750} height={750} className="aspect-square w-full object-cover" />
+            <article key={m.name} tabIndex={-1} className="oj-card group flex flex-col">
+              <div className="relative overflow-hidden rounded-xl border border-white/5">
+                <Image src={m.image} alt={`Portrait of ${m.name}`} width={750} height={750} className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" aria-hidden="true" />
+                {/* a sapling that grows when you hover the card */}
+                <svg viewBox="0 0 120 120" className="oj-sapling absolute bottom-2 right-2 h-24 w-24" aria-hidden="true">
+                  <g fill="none" stroke="#6fd35a" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 3px rgba(111,211,90,.8))" }}>
+                    <path pathLength={1} strokeWidth="3" d="M60 116 C60 96 58 84 60 66" />
+                    <path pathLength={1} strokeWidth="2.2" d="M60 84 C48 78 40 70 34 56" />
+                    <path pathLength={1} strokeWidth="2.2" d="M60 76 C72 70 80 62 86 48" />
+                    <path pathLength={1} strokeWidth="1.6" d="M60 66 C58 52 62 40 60 26" />
+                    <path pathLength={1} strokeWidth="1.4" d="M38 62 C30 60 24 54 20 46" />
+                    <path pathLength={1} strokeWidth="1.4" d="M82 54 C90 52 96 46 100 38" />
+                  </g>
+                  {[[34, 56], [86, 48], [60, 26], [20, 46], [100, 38]].map(([x, y]) => <circle key={`${x}${y}`} className="leaf" cx={x} cy={y} r="4.5" fill="#d9f5cf" style={{ filter: "drop-shadow(0 0 5px rgba(150,240,120,.95))" }} />)}
+                  <circle className="seed" cx="60" cy="114" r="3.5" fill="#e0b85c" style={{ filter: "drop-shadow(0 0 6px rgba(224,184,92,.9))" }} />
+                </svg>
               </div>
               <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{m.role}</p>
               <h2 className="mt-1.5 font-display text-2xl font-semibold text-white">{m.name}</h2>

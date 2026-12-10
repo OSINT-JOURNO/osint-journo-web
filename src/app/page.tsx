@@ -6,6 +6,9 @@ import PitchForm from "@/components/PitchForm";
 import Icon from "@/components/Icon";
 import { LINKS } from "@/lib/site";
 import HeroTree from "@/components/HeroTree";
+import ScrollVine from "@/components/ScrollVine";
+import PitchFireflies from "@/components/PitchFireflies";
+import Roots from "@/components/Roots";
 import BeforeAfter from "@/components/BeforeAfter";
 
 export const revalidate = 3600; // the Substack list is fetched again at most once an hour
@@ -73,15 +76,15 @@ const SERVICES = [
   { icon: "search", title: "Commissioned investigations", text: "An open-source investigation or story for your outlet, reported from public data, with a method you can publish beside it." },
 ];
 
-const INVESTIGATIONS: { title: string; where: string; tags: string[]; href: string; image?: string; text: string }[] = [
+const INVESTIGATIONS: { title: string; where: string; tags: string[]; href: string; image?: string; text: string; sources: string[] }[] = [
   { title: "OSINT Analysis Reveals Manipur's PLA Using Chinese-Origin Anti-Drone Jammers", where: "OSINT JOURNO", tags: ["Conflict", "Drones", "Video analysis"], href: `${LINKS.blog}/article/manipur-pla-anti-drone-jammers`, image: "https://raw.githubusercontent.com/OSINT-JOURNO/OJ-Blog/refs/heads/main/blog/public/images/manipur-pla.png",
-    text: "Equipment visible in insurgent-released footage from Operation Lang-Ol points to anti-drone signal jammers of Chinese origin along the Indo–Myanmar border." },
+    text: "Equipment visible in insurgent-released footage from Operation Lang-Ol points to anti-drone signal jammers of Chinese origin along the Indo–Myanmar border.", sources: ["Released footage", "Equipment ID", "Past reporting"] },
   { title: "ReALCRaft Portal Exposes Sensitive Fishermen Data", where: "OSINT JOURNO", tags: ["Maritime", "Data security"], href: `${LINKS.blog}/article/realcraft-portal-fishermen-data-leak`, image: "https://raw.githubusercontent.com/OSINT-JOURNO/OJ-Blog/refs/heads/main/blog/public/images/img16.png",
-    text: "A registration number painted on a hull and posted on Instagram was enough to pull a fishing-boat owner's name, address and engine number from a government portal." },
+    text: "A registration number painted on a hull and posted on Instagram was enough to pull a fishing-boat owner's name, address and engine number from a government portal.", sources: ["Government portal", "Instagram posts", "Hull numbers"] },
   { title: "A Drone Strike Exposes Russian Shadow Fleet's Covert Network", where: "NWS Facts", tags: ["Sanctions", "Shipping"], href: "https://www.nwsfacts.com/osint/shadow-fleet-in-the-crosshairs-a-drone-strike-exposes-a-global-sanctions-evasion-network",
-    text: "A shadow-fleet tanker traced through salvors, paper companies and flag changes to a shell firm moving sanctioned crude." },
+    text: "A shadow-fleet tanker traced through salvors, paper companies and flag changes to a shell firm moving sanctioned crude.", sources: ["Ship tracking", "Company records", "Flag registries"] },
   { title: "Sunlight Under Sanctions: the Foreign Network Powering Iran's Solar Rise", where: "NWS Facts", tags: ["Sanctions", "Corporate records"], href: "https://www.nwsfacts.com/osint/sunlight-under-sanctions-the-foreign-network-powering-irans-solar-rise",
-    text: "Company records and trade data follow the foreign suppliers behind Iran's solar build-out." },
+    text: "Company records and trade data follow the foreign suppliers behind Iran's solar build-out.", sources: ["Company records", "Trade data"] },
 ];
 
 export default async function Home() {
@@ -92,6 +95,7 @@ export default async function Home() {
       <SiteHeader />
 
       <main className="relative z-10">
+        <ScrollVine />
         {/* ------------------------------------------------ hero */}
         <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-20">
           <div>
@@ -151,7 +155,7 @@ export default async function Home() {
         </section>
 
         {/* ------------------------------------------------ flagships */}
-        <section id="build" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
+        <section id="build" data-vine className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
           <div data-reveal><p className="oj-kicker">What we&apos;ve built</p>
           <h2 className="oj-h2">Free tools for checking what you see.</h2>
           <p className="oj-lede">Each one runs in your browser, keeps your files on your computer, and says plainly what it can&apos;t prove.</p></div>
@@ -192,9 +196,9 @@ export default async function Home() {
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map((t) => (
-              <div key={t.name} data-reveal data-tilt className="flex flex-col rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-accent/40">
+              <div key={t.name} data-reveal data-tilt className="group flex flex-col rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-accent/40">
                 <div className="flex items-center justify-between">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent/10 text-accent"><Icon name={t.icon} className="text-lg" /></span>
+                  <span className="oj-sprout grid h-9 w-9 place-items-center rounded-lg bg-accent/10 text-accent"><Icon name={t.icon} className="text-lg" /></span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{t.tag}</span>
                 </div>
                 <h4 className="mt-4 font-semibold text-white">{t.name}</h4>
@@ -208,8 +212,9 @@ export default async function Home() {
         </section>
 
         {/* ------------------------------------------------ OSINT + AI */}
-        <section id="ai" className="scroll-mt-24 border-y border-white/5 bg-gradient-to-b from-accent/[0.05] to-transparent">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
+        <section id="ai" data-vine className="relative scroll-mt-24 overflow-hidden border-y border-white/5 bg-gradient-to-b from-accent/[0.05] to-transparent">
+          <div className="oj-mist" aria-hidden="true" />
+          <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
             <div>
               <p className="oj-kicker">OSINT + AI</p>
               <h2 className="oj-h2">AI that speeds up the checking, never replaces it.</h2>
@@ -244,8 +249,9 @@ export default async function Home() {
         </section>
 
         {/* ------------------------------------------------ visual storytelling */}
-        <section id="visuals" className="relative scroll-mt-24 overflow-hidden border-y border-white/5 bg-[#070c0a]">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <section id="visuals" data-vine className="relative scroll-mt-24 overflow-hidden border-y border-white/5 bg-[#070c0a]">
+          <div className="oj-mist" aria-hidden="true" />
+          <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
             <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="oj-kicker">Visual storytelling</p>
@@ -288,31 +294,32 @@ export default async function Home() {
         </section>
 
         {/* ------------------------------------------------ services */}
-        <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
+        <section id="services" data-vine className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
           <p className="oj-kicker">Work with us</p>
           <h2 className="oj-h2">Pitch us a task. We&apos;ll build it, teach it or investigate it.</h2>
           <p className="oj-lede">Our tools stay free. For newsrooms, NGOs, universities and companies anywhere in the world, we take on paid work:</p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s, i) => (
-              <div key={s.title} data-reveal data-tilt style={{ ["--d" as string]: `${(i % 4) * 0.07}s` }} className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-6">
-                <Icon name={s.icon} className="text-2xl text-accent" />
+              <div key={s.title} data-reveal data-tilt style={{ ["--d" as string]: `${(i % 4) * 0.07}s` }} className="group rounded-xl border border-white/[0.07] bg-white/[0.02] p-6">
+                <span className="oj-sprout inline-block"><Icon name={s.icon} className="text-2xl text-accent" /></span>
                 <h3 className="mt-4 font-display text-lg font-semibold text-white">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.text}</p>
               </div>
             ))}
           </div>
-          <div id="pitch" className="mt-10 grid scroll-mt-24 gap-10 rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
+          <div id="pitch" className="relative mt-10 grid scroll-mt-24 gap-10 overflow-hidden rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.08] via-transparent to-transparent p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <PitchFireflies />
+            <div className="relative">
               <h3 className="font-display text-2xl font-semibold text-white">Tell us what you need.</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">Send a short pitch: who you are, what you want made, taught or found, and by when. We reply to every one.</p>
               <a href={`mailto:${LINKS.email}`} className="mt-6 inline-flex items-center gap-2 font-display text-lg text-accent hover:text-white"><Icon name="mail" /> {LINKS.email}</a>
             </div>
-            <PitchForm />
+            <div className="relative"><PitchForm /></div>
           </div>
         </section>
 
         {/* ------------------------------------------------ investigations */}
-        <section id="investigations" className="scroll-mt-24 border-y border-white/5 bg-white/[0.015]">
+        <section id="investigations" data-vine className="scroll-mt-24 border-y border-white/5 bg-white/[0.015]">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -335,6 +342,7 @@ export default async function Home() {
                   <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-white group-hover:text-accent">{a.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{a.text}</p>
                   <span className="mt-4 text-[13px] text-zinc-500">By Dipti Yadav</span>
+                  <Roots sources={a.sources} />
                 </a>
               ))}
             </div>
@@ -346,7 +354,7 @@ export default async function Home() {
         </section>
 
         {/* ------------------------------------------------ learn */}
-        <section id="learn" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
+        <section id="learn" data-vine className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="oj-kicker">Learn</p>
@@ -383,7 +391,7 @@ export default async function Home() {
         </section>
 
         {/* ------------------------------------------------ closing */}
-        <section className="relative overflow-hidden border-t border-white/5">
+        <section data-vine className="relative overflow-hidden border-t border-white/5">
           <div className="px-5 pt-16 text-center">
             <p data-reveal className="oj-kicker">Our method</p>
             <h2 data-reveal className="mx-auto mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">Every finding grows from its sources.</h2>
