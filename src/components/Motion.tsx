@@ -10,14 +10,15 @@ export default function Motion() {
   const pathname = usePathname();
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const plain = still || !("IntersectionObserver" in window);
-    const io = plain ? null : new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io!.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    const watch = () => document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((n) => (io ? io.observe(n) : n.classList.add("is-in")));
-    watch();
-    const mo = new MutationObserver(watch); mo.observe(document.body, { childList: true, subtree: true });
-    // safety net: anything still hidden after a moment and already on screen is shown
-    const t = setTimeout(() => document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((n) => { const r = n.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) n.classList.add("is-in"); }), 1200);
-    const stopReveal = () => { io?.disconnect(); mo.disconnect(); clearTimeout(t); };
+    // Reveal anything whose top has reached the lower part of the screen, including everything above it. A jump to a
+    // section (a nav button, a #link, coming back to a page) therefore never leaves the sections it skipped hidden.
+    const check = () => document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((n) => { if (still || n.getBoundingClientRect().top < innerHeight * 0.92) n.classList.add("is-in"); });
+    let queued = false;
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; check(); }); } };
+    check(); addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); addEventListener("hashchange", onScroll);
+    const mo = new MutationObserver(onScroll); mo.observe(document.body, { childList: true, subtree: true });
+    const t = setTimeout(check, 400);
+    const stopReveal = () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); removeEventListener("hashchange", onScroll); mo.disconnect(); clearTimeout(t); };
     if (still || !matchMedia("(pointer: fine)").matches) return stopReveal;
     const cards = [...document.querySelectorAll<HTMLElement>("[data-tilt]")];
     const on = (e: PointerEvent) => { const n = e.currentTarget as HTMLElement, r = n.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
