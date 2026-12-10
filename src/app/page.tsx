@@ -16,9 +16,9 @@ export const revalidate = 3600; // the Substack list is fetched again at most on
 // ---------------------------------------------------------------- the latest from Substack
 type Post = { title: string; link: string; date: string; image?: string; summary?: string };
 const FALLBACK_POSTS: Post[] = [
+  { title: "Check before you conclude: meet Gelert, all our free OSINT tools on one page", link: "https://osintjourno.substack.com/p/check-before-you-conclude-meet-gelert", date: "2026-12-10", image: "/work/gelert-banner.jpg" },
   { title: "I vibe-coded an OSINT game in a week. Then I fact-checked every word of it.", link: "https://osintjourno.substack.com/p/i-vibe-coded-an-osint-game-in-a-week", date: "2026-11-25" },
   { title: "Follow the Drone: A Field Guide to UAV OSINT", link: "https://osintjourno.substack.com/p/follow-the-drone-a-field-guide-to", date: "2026-11-17" },
-  { title: "The Black Window Won't Bite: A Journalist's First Guide to the Terminal, GitHub and AI Tools", link: "https://osintjourno.substack.com/p/the-black-window-wont-bite-a-journalists", date: "2026-11-16" },
 ];
 const decode = (s: string) => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;|&rsquo;/g, "’").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/<[^>]+>/g, "").trim();
 async function getPosts(): Promise<Post[]> {
