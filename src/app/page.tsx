@@ -408,7 +408,7 @@ export default async function Home() {
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center">
             <div className="flex items-center gap-4">
               <div className="flex -space-x-3">
-                {["dipti", "vivek", "madhav"].map((n) => <Image key={n} src={`/team/${n}.jpg`} alt="" width={48} height={48} className="h-12 w-12 rounded-full border-2 border-[#060a08] object-cover" />)}
+                {["dipti", "vivek", "madhav"].map((n) => <Image key={n} src={`/team/${n}.jpg`} alt="" width={48} height={48} className="oj-tint h-12 w-12 rounded-full border-2 border-[#060a08] object-cover" />)}
               </div>
               <p className="max-w-lg text-sm text-zinc-400">A small team of investigators, engineers and security specialists, working with journalists everywhere.</p>
             </div>

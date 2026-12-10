@@ -54,7 +54,7 @@ export default function TeamPage() {
           {TEAM.map((m) => (
             <article key={m.name} tabIndex={-1} className="oj-card group flex flex-col">
               <div className="relative overflow-hidden rounded-xl border border-white/5">
-                <Image src={m.image} alt={`Portrait of ${m.name}`} width={750} height={750} className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <Image src={m.image} alt={`Portrait of ${m.name}`} width={750} height={750} className="oj-tint aspect-square w-full object-cover group-hover:scale-[1.03]" />
                 <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" aria-hidden="true" />
                 {/* a sapling that grows when you hover the card */}
                 <svg viewBox="0 0 120 120" className="oj-sapling absolute bottom-2 right-2 h-24 w-24" aria-hidden="true">

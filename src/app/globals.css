@@ -268,3 +268,7 @@ a:hover .oj-roots li span { border-color: rgba(111, 211, 90, .45); color: #d9f5c
   .oj-vine { transition: none; } .oj-mist { animation: none; } .oj-sapling .seed { animation: none; }
   .oj-sprout::after, .oj-sapling path, .oj-sapling .leaf { transition: none; }
 }
+
+/* team photos: one green-toned monochrome so the three portraits match the site; natural colour on hover */
+.oj-tint { filter: grayscale(1) sepia(.55) hue-rotate(60deg) saturate(1.15) contrast(1.12) brightness(.74); transition: filter .6s ease, transform .7s; }
+.group:hover .oj-tint, .group:focus-within .oj-tint { filter: grayscale(.15) contrast(1.02) brightness(.97); }
