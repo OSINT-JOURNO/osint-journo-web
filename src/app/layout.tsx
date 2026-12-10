@@ -97,7 +97,7 @@ const jsonLd = {
   "@type": "Organization",
   name: "OSINT JOURNO",
   url: siteUrl,
-  logo: `${siteUrl}/logo.png`,
+  logo: `${siteUrl}/icon.png`,
   description:
     "OSINT JOURNO teaches open-source investigation, builds free AI-assisted tools for journalists, and works with newsrooms worldwide on investigations, training and custom builds.",
   foundingDate: "2024",
