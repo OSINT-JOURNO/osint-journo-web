@@ -41,7 +41,7 @@ const nice = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB
 
 // ---------------------------------------------------------------- content
 const STATS = [
-  ["13", "browser tools in Gelert"],
+  ["14", "browser tools in Gelert"],
   ["10", "country source guides"],
   ["1,757", "checked public-record sources"],
   ["85", "state-linked vessels, sourced"],
@@ -49,7 +49,7 @@ const STATS = [
 
 const TOOLS = [
   { name: "Ship spotter", icon: "ship", text: "Finds ships in high-resolution satellite images and shortlists their likely types. A detection model we trained, running in the browser.", tag: "AI model", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/ship-spotter"], ["Code", "https://github.com/Ghongha007/ship-spotter"]] },
-  { name: "Aircraft shortlist", icon: "plane", text: "Which military aircraft is in this photo? A shortlist out of 59 types, with credited reference photos and the features to check.", tag: "AI model", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/aircraft-shortlist"], ["Code", "https://github.com/Ghongha007/aircraft-shortlist"]] },
+  { name: "Plane spotter", icon: "plane", text: "Finds aircraft in high-resolution satellite images and suggests a role to check: civil by size, military transport or combat aircraft. A detection model we trained, running in the browser.", tag: "AI model", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/plane-spotter"], ["Code", "https://github.com/Ghongha007/plane-spotter"]] },
   { name: "Groundline", icon: "file-check-2", text: "Checks every sentence of a draft or AI summary against its sources: changed numbers, invented quotes, overstated claims.", tag: "AI accuracy", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/groundline"], ["Code", "https://github.com/Ghongha007/groundline"]] },
   { name: "aitrace", icon: "scan-search", text: "Reads Content Credentials (C2PA) and AI generator settings from an image or video. Metadata triage, not a deepfake detector.", tag: "AI media", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/aitrace"], ["Code", "https://github.com/Ghongha007/aitrace"]] },
   { name: "ID decoder", icon: "hash", text: "What a ship or aircraft code says: MMSI, IMO, call sign, ICAO hex, registration or squawk, each fact with its official source.", tag: "Maritime · aviation", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/id-decoder"], ["Code", "https://github.com/Ghongha007/id-decoder"]] },
@@ -166,7 +166,7 @@ export default async function Home() {
               <div className="mt-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent"><Icon name="sparkles" /> Flagship · new</div>
               <h3 className="mt-2 font-display text-2xl font-semibold text-white">Gelert: check before you conclude</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                Thirteen verification tools on one page. Drop a photo, a video, a satellite image or a document once and pass it from tool to tool. Paste a ship code, an IP address, a hash or coordinates and it opens the right one. Map who and what is linked, with a source for every link. Save each check to a case file with its hash, and export a report. An agent pack gives the same checks to AI agents.
+                Fourteen verification tools on one page. Drop a photo, a video, a satellite image or a document once and pass it from tool to tool. Paste a ship code, an IP address, a hash or coordinates and it opens the right one. Map who and what is linked, with a source for every link. Save each check to a case file with its hash, and export a report. An agent pack gives the same checks to AI agents.
               </p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">gelert.osintjourno.com <Icon name="arrow-up-right" /></span>
             </a>
@@ -221,7 +221,7 @@ export default async function Home() {
               <p className="oj-lede">We build AI into open-source investigation where it helps, test where it fails, and keep a person responsible for every claim.</p>
               <ul className="mt-8 space-y-5">
                 {[
-                  ["brain-circuit", "Models we train ourselves", "Ship spotter is a detection model we fine-tuned on satellite imagery and shrank to run in a browser tab. Aircraft shortlist compares photos against hundreds of credited references."],
+                  ["brain-circuit", "Models we train ourselves", "Ship spotter and Plane spotter are detection models we fine-tuned on satellite imagery and shrank to run in a browser tab, with their test scores and weak spots published."],
                   ["bot", "Tools for AI agents", "Gelert's agent pack, osint-skills and verify-mcp give AI agents real checks to call and rules to follow, so answers are looked up, not guessed, and every step is logged."],
                   ["shield-check", "Checking what AI writes", "Groundline checks a draft or AI summary sentence by sentence against its sources. aitrace reads what a file declares about AI generation."],
                   ["scale", "Ground rules", "No AI used to identify private people. No model guess reported as proof. Every result is a lead for a person to confirm."],
@@ -237,7 +237,7 @@ export default async function Home() {
               <div className="overflow-hidden rounded-xl border border-white/10"><Image src="/work/ship-spotter.jpg" alt="Ship spotter's boxes around warships at a naval base in a public-domain aerial image" width={1000} height={562} className="w-full" /></div>
               <div className="grid grid-cols-2 gap-5">
                 <div className="overflow-hidden rounded-xl border border-white/10"><Image src="/work/osint-visuals.jpg" alt="An animated vessel track flagging a signal gap, made with osint-visuals (invented demo data)" width={1000} height={562} className="w-full" /></div>
-                <div className="overflow-hidden rounded-xl border border-white/10"><Image src="/work/aircraft-shortlist.jpg" alt="Reference photos of military aircraft types from aircraft shortlist" width={1000} height={562} className="w-full" /></div>
+                <div className="overflow-hidden rounded-xl border border-white/10"><Image src="/work/plane-spotter.jpg" alt="Plane spotter's boxes around four C-130 transport aircraft at Davis-Monthan Air Force Base in a public-domain aerial image, with one false box on a roof" width={1000} height={562} className="w-full" /></div>
               </div>
               <div className="rounded-xl border border-white/10 bg-black/40 p-5 font-mono text-[12px] leading-relaxed text-zinc-400">
                 <span className="text-zinc-600"># give your AI agent the same checks</span><br />
