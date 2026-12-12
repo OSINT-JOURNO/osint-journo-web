@@ -346,10 +346,6 @@ export default async function Home() {
                 </a>
               ))}
             </div>
-            <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-sm text-zinc-500">
-              <span className="inline-flex items-center gap-2"><Icon name="mic" className="text-accent" /> Speaker, SANS OSINT Summit 2025</span>
-              <span className="inline-flex items-center gap-2"><Icon name="anchor" className="text-accent" /> Maritime OSINT explainer cited in GIJN&apos;s ship-tracking resources</span>
-            </div>
           </div>
         </section>
 
