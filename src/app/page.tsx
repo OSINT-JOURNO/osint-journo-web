@@ -166,7 +166,7 @@ export default async function Home() {
               <div className="mt-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent"><Icon name="sparkles" /> Flagship · new</div>
               <h3 className="mt-2 font-display text-2xl font-semibold text-white">Gelert: check before you conclude</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                Fourteen verification tools on one page. Drop a photo, a video, a satellite image or a document once and pass it from tool to tool. Paste a ship code, an IP address, a hash or coordinates and it opens the right one. Map who and what is linked, with a source for every link. Save each check to a case file with its hash, and export a report. An agent pack gives the same checks to AI agents.
+                Fifteen verification tools on one page. Drop a photo, a video, a satellite image or a document once and pass it from tool to tool. Paste a ship code, an IP address, a hash or coordinates and it opens the right one. Map who and what is linked, with a source for every link. Save each check to a case file with its hash, and export a report. An agent pack gives the same checks to AI agents.
               </p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">gelert.osintjourno.com <Icon name="arrow-up-right" /></span>
             </a>
