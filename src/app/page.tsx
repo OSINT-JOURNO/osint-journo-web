@@ -41,7 +41,7 @@ const nice = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB
 
 // ---------------------------------------------------------------- content
 const STATS = [
-  ["14", "browser tools in Gelert"],
+  ["15", "browser tools in Gelert"],
   ["10", "country source guides"],
   ["1,757", "checked public-record sources"],
   ["85", "state-linked vessels, sourced"],
