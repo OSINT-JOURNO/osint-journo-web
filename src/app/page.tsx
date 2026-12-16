@@ -56,6 +56,7 @@ const TOOLS = [
   { name: "ID decoder", icon: "hash", text: "What a ship or aircraft code says: MMSI, IMO, call sign, ICAO hex, registration or squawk, each fact with its official source.", tag: "Maritime · aviation", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/id-decoder"], ["Code", "https://github.com/Ghongha007/id-decoder"]] },
   { name: "Video keyframes", icon: "clapperboard", text: "Pulls the sharpest frame from each scene of a video, ready for reverse image search. Old footage passed off as new is caught this way.", tag: "Verification", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/video-keyframes"], ["Code", "https://github.com/Ghongha007/video-keyframes"]] },
   { name: "Photo time check", icon: "sun", text: "When could this photo have been taken? Tests a claimed time against the file's metadata and where its shadows put the sun.", tag: "Chronolocation", links: [["Try it", "https://huggingface.co/spaces/Ghongha007/photo-time-check"], ["Code", "https://github.com/Ghongha007/photo-time-check"]] },
+  { name: "China state vessels", icon: "anchor", text: "An open, sourced list of 85 Chinese state-linked vessels: research and survey ships, PLA ships, coast guard cutters and boats named as maritime militia. Every row cites its sources.", tag: "Dataset", links: [["Browse it", "https://huggingface.co/datasets/OSINT-JOURNO/china-state-vessels"], ["Code", "https://github.com/OSINT-JOURNO/china-state-vessels"]] },
   { name: "osint-visuals", icon: "map", text: "Agent skills that turn evidence into graphics: ship and flight tracks that flag signal gaps, shadow diagrams, 3D scenes, source-linked networks.", tag: "Graphics", links: [["Gallery and code", "https://github.com/Ghongha007/osint-visuals"]] },
 ];
 
@@ -196,8 +197,8 @@ export default async function Home() {
             </div>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TOOLS.map((t) => (
-              <div key={t.name} data-reveal data-tilt className="group flex flex-col rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-accent/40">
+            {TOOLS.map((t, i) => (
+              <div key={t.name} data-reveal data-tilt className={`${TOOLS.length % 4 === 2 && i >= TOOLS.length - 2 ? "lg:col-span-2 " : ""}group flex flex-col rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-accent/40`}>
                 <div className="flex items-center justify-between">
                   <span className="oj-sprout grid h-9 w-9 place-items-center rounded-lg bg-accent/10 text-accent"><Icon name={t.icon} className="text-lg" /></span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{t.tag}</span>
