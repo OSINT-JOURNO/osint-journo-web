@@ -291,6 +291,22 @@ export default async function Home() {
                 ))}
               </div>
             </div>
+            <a id="kit" href={LINKS.kit} data-reveal data-tilt className="oj-card group mt-12 block scroll-mt-28">
+              <div className="grid items-center gap-6 lg:grid-cols-[1.3fr_1fr]">
+              <div className="overflow-hidden rounded-lg border border-white/5"><Image src="/work/explainer-kit.jpg" alt="The Explainer Kit page: a glowing 3D globe beside the headline Explainer videos from one text file" width={1200} height={705} className="w-full transition-transform duration-700 group-hover:scale-[1.02]" /></div>
+              <div>
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent"><Icon name="clapperboard" /> New · Explainer Kit</div>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-white">Explainer videos from one text file</h3>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">Write your story in plain words and the kit makes the video on your own laptop: glowing maps, 3D globes, terrain fly-overs, hand-drawn data, a free local voice and captions timed to every word. Vertical for Reels and Shorts, or landscape for YouTube. It comes with a Claude Code skill.</p>
+                <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-medium">
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-zinc-300">Free: 16 visuals</span>
+                  <span className="rounded-full border border-accent/40 px-3 py-1 text-accent">Pro: ₹1,999 once, no subscription</span>
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-zinc-300">Custom for newsrooms</span>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">kit.osintjourno.com <Icon name="arrow-up-right" /></span>
+              </div>
+              </div>
+            </a>
             <p className="mt-8 text-sm text-zinc-500">Made with <a href="https://github.com/Ghongha007/osint-visuals" className="text-accent hover:text-white">osint-visuals</a>, our open-source agent skills for evidence graphics, plus the scenes and animations of <a href={LINKS.expo} className="text-accent hover:text-white">OSINT Expo</a>.</p>
           </div>
         </section>
